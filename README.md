@@ -2,7 +2,7 @@
 
 End-to-end Python geospatial pipeline that ingests raw USGS 3DEP LiDAR point clouds (`.laz`), interpolates bare-earth Digital Elevation Models (DEMs), designs proposed 3D building pads with `2:1` side-slope tie-ins, optimizes pad elevation for zero-haul earthwork balance, and computes volumetric cut/fill takeoffs in cubic yards.
 
-**[Launch Interactive 3D Site Grading Model](https://gricewiltone.github.io/wilton.grice/outputs/site_3d_preview.html)**
+**[Launch Interactive 3D Site Grading Model](https://gricewiltone.github.io/lidar-earthwork-takeoff/outputs/site_3d_preview.html)**
 
 ![Earthwork Takeoff Preview](outputs/earthwork_takeoff_preview.png)
 
