@@ -28,7 +28,9 @@ def export_visuals(
     elev_max = float(max(ex.max(), pr.max()))
     vmax = max(float(np.max(np.abs(df))), 0.1)
 
-
+    # =========================================================================
+    # 1. STATIC 3-PANEL PNG 
+    # =========================================================================
     fig, axes = plt.subplots(1, 3, figsize=(18, 6.2), dpi=200)
     fig.patch.set_facecolor("white")
 
@@ -97,18 +99,19 @@ def export_visuals(
     plt.savefig("outputs/earthwork_takeoff_preview.png", dpi=220)
     plt.close()
 
-
+    # =========================================================================
+    # 2. INTERACTIVE 3D HTML MODEL 
+    # =========================================================================
     x_coords = np.linspace(0, width_m, ex.shape[1])
     y_coords = np.linspace(height_m, 0, ex.shape[0])
 
-   
     cut_fill_scale = [
-        [0.0, "#b2182b"],   
+        [0.0, "#b2182b"],  
         [0.35, "#f4a582"],  
         [0.49, "#d9d2c5"],  
         [0.51, "#d9d2c5"],  
         [0.65, "#92c5de"],  
-        [1.0, "#2166ac"],  
+        [1.0, "#2166ac"],   
     ]
 
     custom_hover = np.dstack((ex, df))
@@ -158,7 +161,6 @@ def export_visuals(
         visible=True,
     )
 
-   
     trace_existing_solid = go.Surface(
         x=x_coords,
         y=y_coords,
@@ -178,13 +180,12 @@ def export_visuals(
 
     traces = [trace_proposed_cf, trace_existing_wire, trace_existing_solid]
 
-
     if pad_bounds is not None and target_elev is not None:
         px0 = pad_bounds[0] - bounds.left
         px1 = pad_bounds[2] - bounds.left
         py0 = pad_bounds[1] - bounds.bottom
         py1 = pad_bounds[3] - bounds.bottom
-        z_line = target_elev + 0.08  
+        z_line = target_elev + 0.08
 
         traces.append(
             go.Scatter3d(
@@ -201,7 +202,6 @@ def export_visuals(
 
     fig3d = go.Figure(data=traces)
 
-  
     has_pad = len(traces) == 4
     vis_cutfill_ghost = [True, True, False] + ([True] if has_pad else [])
     vis_cutfill_clean = [True, False, False] + ([True] if has_pad else [])
@@ -240,7 +240,6 @@ def export_visuals(
             xaxis=dict(title=f"Local Easting ({unit_label})", backgroundcolor="#f8fafc", gridcolor="#e2e8f0"),
             yaxis=dict(title=f"Local Northing ({unit_label})", backgroundcolor="#f8fafc", gridcolor="#e2e8f0"),
             zaxis=dict(title=f"Elevation ({unit_label})", backgroundcolor="#f1f5f9", gridcolor="#cbd5e1"),
-            # Exaggerate Z slightly (~2.5x) so grading slopes and pad cuts read clearly
             aspectmode="manual",
             aspectratio=dict(x=1.0, y=1.0, z=0.35),
             camera=dict(eye=dict(x=1.45, y=-1.45, z=0.95)),
@@ -249,5 +248,5 @@ def export_visuals(
         paper_bgcolor="white",
     )
 
-    fig3d.write_html("outputs/site_3d_preview.html")
-    print("[OK] Exported annotated outputs/earthwork_takeoff_preview.png and upgraded outputs/site_3d_preview.html")
+    fig3d.write_html("outputs/site_3d_preview.html", include_plotlyjs="cdn")
+    print("[OK] Exported annotated outputs/earthwork_takeoff_preview.png and CDN-backed outputs/site_3d_preview.html")
