@@ -1,0 +1,8 @@
+laspy[lazrs]
+numpy
+scipy
+rasterio
+geopandas
+shapely
+plotly
+matplotlib
